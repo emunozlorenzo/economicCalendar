@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "Día": "2026/12/09",
+    "Evento2": "EU Comparecencia Lagarde, presidenta BCE"
+  },
+  {
+    "Día": "2026/12/09",
+    "Evento2": "US Comunicado FOMC"
+  },
+  {
+    "Día": "2026/12/09",
+    "Evento2": "US Decisión tipos interés"
+  },
+  {
+    "Día": "2026/12/09",
+    "Evento2": "US Inventarios petróleo crudo AIE"
+  },
+  {
+    "Día": "2026/12/09",
+    "Evento2": "US Proyecciones económicas FOMC"
+  },
+  {
+    "Día": "2026/12/09",
+    "Evento2": "US Rueda prensa FOMC"
+  },
+  {
+    "Día": "2026/12/09",
+    "Evento2": "US Ventas viviendas segunda mano (Nov)"
+  },
+  {
+    "Día": "2026/12/10",
+    "Evento2": "US IPC (YoY/MoM/Nov)"
+  },
+  {
+    "Día": "2026/12/10",
+    "Evento2": "US IPC subyacente (MoM/Nov)"
+  },
+  {
+    "Día": "2026/12/10",
+    "Evento2": "US Nuevas peticiones subsidio desempleo"
+  }
+]
