@@ -71,7 +71,8 @@ def dict_agua_embalses(fail_silently: bool = True):
     }
 
     try:
-        r = requests.get(url, headers=headers, timeout=30, verify=False)
+        # r = requests.get(url, headers=headers, timeout=30, verify=False)
+        r = requests.get(url, timeout=30)
         if r.status_code == 403:
             print("URL final:", r.url)
             print("Servidor:", r.headers.get("Server"))
