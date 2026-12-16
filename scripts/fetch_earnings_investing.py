@@ -182,7 +182,8 @@ def scrape_earnings(scraper, date_from: str, date_to: str) -> pd.DataFrame:
     }
 
     # GET inicial para cookies
-    initial_response = scraper.get(base_url, headers=headers, timeout=40)
+    # initial_response = scraper.get(base_url, headers=headers, timeout=40)
+    initial_response = scraper.get(base_url, timeout=40)
     initial_response.raise_for_status()
 
     # POST datos
@@ -288,7 +289,8 @@ def scrape_economic(scraper, date_from: str, date_to: str) -> pd.DataFrame:
     }
 
     # GET inicial para cookies
-    initial_response = scraper.get(base_url, headers=headers, timeout=40)
+    # initial_response = scraper.get(base_url, headers=headers, timeout=40)
+    initial_response = scraper.get(base_url, timeout=40)
     initial_response.raise_for_status()
 
     r = scraper.post(url, headers=headers, data=payload, timeout=60)
