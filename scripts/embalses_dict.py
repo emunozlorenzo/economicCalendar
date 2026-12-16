@@ -72,6 +72,11 @@ def dict_agua_embalses(fail_silently: bool = True):
 
     try:
         r = requests.get(url, headers=headers, timeout=30, verify=False)
+        if r.status_code == 403:
+            print("URL final:", r.url)
+            print("Servidor:", r.headers.get("Server"))
+            print("Respuesta:", r.text[:1500])
+
         r.raise_for_status()
     except Exception as e:
         if fail_silently:
