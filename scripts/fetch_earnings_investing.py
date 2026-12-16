@@ -182,15 +182,18 @@ def scrape_earnings(scraper, date_from: str, date_to: str) -> pd.DataFrame:
     }
 
     # GET inicial para cookies
-    scraper.get(base_url, headers=headers, timeout=40)
+    initial_response = scraper.get(base_url, headers=headers, timeout=40)
+    initial_response.raise_for_status()
 
     # POST datos
     r = scraper.post(url, headers=headers, data=payload, timeout=60)
-    if r.status_code != 200:
-        return pd.DataFrame(columns=["Día", "Evento2"])
+    print(f"[Investing] {url} -> HTTP {r.status_code}")
+    r.raise_for_status()
 
     data = r.json()
-    if "data" not in data or not data["data"]:
+    if not isinstance(data, dict) or "data" not in data:
+        raise RuntimeError(f"Respuesta inesperada de {url}: falta el campo 'data'.")
+    if not data["data"]:
         return pd.DataFrame(columns=["Día", "Evento2"])
 
     soup = BeautifulSoup(data["data"], "lxml")
@@ -285,14 +288,17 @@ def scrape_economic(scraper, date_from: str, date_to: str) -> pd.DataFrame:
     }
 
     # GET inicial para cookies
-    scraper.get(base_url, headers=headers, timeout=40)
+    initial_response = scraper.get(base_url, headers=headers, timeout=40)
+    initial_response.raise_for_status()
 
     r = scraper.post(url, headers=headers, data=payload, timeout=60)
-    if r.status_code != 200:
-        return pd.DataFrame(columns=["Día", "Evento2"])
+    print(f"[Investing] {url} -> HTTP {r.status_code}")
+    r.raise_for_status()
 
     data = r.json()
-    if "data" not in data or not data["data"]:
+    if not isinstance(data, dict) or "data" not in data:
+        raise RuntimeError(f"Respuesta inesperada de {url}: falta el campo 'data'.")
+    if not data["data"]:
         return pd.DataFrame(columns=["Día", "Evento2"])
 
     soup = BeautifulSoup(data["data"], "lxml")
@@ -373,12 +379,20 @@ def main():
     scraper.trust_env = False
     scraper.proxies = {}
 
+    print(f"[Investing] Consultando del {date_from} al {date_to}")
     df_econ = scrape_economic(scraper, date_from, date_to)
     df_earn = scrape_earnings(scraper, date_from, date_to)
 
     df_all = pd.concat([df_econ, df_earn], ignore_index=True)
     df_all = df_all.dropna(subset=["Día", "Evento2"])
     df_all = df_all.drop_duplicates().sort_values(["Día", "Evento2"]).reset_index(drop=True)
+
+    print(f"[Investing] Filas: econ={len(df_econ)}, earn={len(df_earn)}, total={len(df_all)}")
+    if df_all.empty:
+        raise RuntimeError(
+            f"Investing no devolvió eventos del {date_from} al {date_to}. "
+            "No se generan archivos ni se publica un calendario vacío."
+        )
 
     # Escribe SIEMPRE relativo a la raíz del repo (no al CWD)
     repo_root = Path(__file__).resolve().parents[1]  # .../scripts/ -> repo root
